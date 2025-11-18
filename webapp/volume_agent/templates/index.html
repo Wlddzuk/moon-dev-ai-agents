@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Volume Agent - Hyperliquid Volume Monitor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <h1 class="logo">📊 Volume Agent</h1>
+            <p class="tagline">Hyperliquid Volume Monitor by Moon Dev</p>
+            <div class="status-bar">
+                <span id="status-indicator" class="status-indicator">●</span>
+                <span id="status-text">Loading...</span>
+                <span class="separator">|</span>
+                <span id="last-update">Last Update: --</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Control Panel -->
+        <section class="control-panel">
+            <button id="refresh-btn" class="btn btn-primary">🔄 Refresh Data</button>
+            <button id="run-check-btn" class="btn btn-success">🤖 Run Full Check + AI Analysis</button>
+            <button id="auto-refresh-btn" class="btn btn-secondary">⏰ Auto-Refresh: OFF</button>
+            <div class="info-text">
+                <small>Full check runs AI swarm analysis and takes 30-60 seconds</small>
+            </div>
+        </section>
+
+        <!-- Loading Indicator -->
+        <div id="loading" class="loading hidden">
+            <div class="spinner"></div>
+            <p>Loading data...</p>
+        </div>
+
+        <!-- AI Analysis Section -->
+        <section id="ai-analysis-section" class="card hidden">
+            <div class="card-header">
+                <h2>🧠 AI Swarm Consensus</h2>
+                <button id="toggle-ai-details" class="btn btn-sm">Show Details</button>
+            </div>
+            <div class="card-body">
+                <div id="ai-consensus" class="ai-consensus"></div>
+                <div id="ai-details" class="ai-details hidden"></div>
+            </div>
+        </section>
+
+        <!-- Market Signals -->
+        <section id="signals-section" class="card hidden">
+            <div class="card-header">
+                <h2>🔍 Market Signals</h2>
+            </div>
+            <div class="card-body">
+                <div id="market-signals" class="signals-grid"></div>
+            </div>
+        </section>
+
+        <!-- Volume Data Table -->
+        <section id="data-section" class="card hidden">
+            <div class="card-header">
+                <h2>📊 Top 15 Altcoins by Volume</h2>
+                <div class="filters">
+                    <label>
+                        <input type="checkbox" id="show-gainers" checked> Show only gainers
+                    </label>
+                    <label>
+                        <input type="checkbox" id="show-new-entries" checked> Show new entries
+                    </label>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="table-container">
+                    <table id="volume-table" class="volume-table">
+                        <thead>
+                            <tr>
+                                <th>Rank</th>
+                                <th>Symbol</th>
+                                <th>Price</th>
+                                <th>24H Volume</th>
+                                <th>4H Vol Δ</th>
+                                <th>24H Vol Δ</th>
+                                <th>24H Price Δ</th>
+                                <th>Rank Δ</th>
+                                <th>Funding %</th>
+                                <th>Open Interest</th>
+                                <th>Signals</th>
+                            </tr>
+                        </thead>
+                        <tbody id="volume-table-body">
+                            <!-- Data will be inserted here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Error Display -->
+        <div id="error-message" class="error-message hidden"></div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>Made by Moon Dev | Hyperliquid Volume Agent |
+                <a href="https://github.com/moon-dev-ai-agents" target="_blank">GitHub</a>
+            </p>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
